@@ -1,94 +1,74 @@
-# Restaurant FLK
+<h1 align="center">Restaurant FLK</h1>
 
-Aplicación Android para restaurantes desarrollada con **Kotlin**, **Jetpack Compose**, **MVVM**, **Koin** y preparada para **Firebase**.
+<p align="center">App de pedidos para un restaurante: catálogo, carrito, perfil y panel de administración, con Firebase como backend.</p>
 
-## Incluye
+<p align="center">
+  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white">
+  <img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white">
+  <img alt="Firebase" src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black">
+  <img alt="Koin" src="https://img.shields.io/badge/Koin-F4A100?style=for-the-badge&logoColor=white">
+  <img alt="MVVM" src="https://img.shields.io/badge/MVVM-FF6F00?style=for-the-badge&logoColor=white">
+</p>
 
-- Jetpack Compose + Material 3
-- Arquitectura MVVM + Clean Architecture
-- Autenticación y base de datos en tiempo real con Firebase
-- Navegación por rutas
-- Integración de API externa
-- Recursos e imágenes incluidos
+## Capturas
 
-## 🚀 Stack Tecnológico
+| Bienvenida | Inicio de sesión | Menú |
+| :---: | :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/09549665-949d-45a2-a695-961022b27463" width="230" alt="Bienvenida"> | <img src="https://github.com/user-attachments/assets/b74fd954-5936-43a6-b285-a20ed4b26526" width="230" alt="Inicio de sesión"> | <img src="https://github.com/user-attachments/assets/d2a85a22-e3f7-4dc0-9907-81e570ffb183" width="230" alt="Menú"> |
 
-- Kotlin
-- Jetpack Compose
-- MVVM + Arquitectura Limpia (Clean Architecture)
-- Firebase Authentication
-- Cloud Firestore
-- Firebase Storage
-- RESTCountries API
+| Productos | Detalle | Categorías |
+| :---: | :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/4d30aa5a-0307-4bdc-b136-9d738767417d" width="230" alt="Productos"> | <img src="https://github.com/user-attachments/assets/c20aeaab-d278-4e87-86b2-ab39374f8473" width="230" alt="Detalle"> | <img src="https://github.com/user-attachments/assets/c1535ae4-3176-494a-a06c-2aa2c6edf93a" width="230" alt="Categorías"> |
 
-## 🔧 Funcionalidades Principales
+| Recomendaciones | Carrito | Pago |
+| :---: | :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/3886e7d4-1507-429a-94d6-e3d442824693" width="230" alt="Recomendaciones"> | <img src="https://github.com/user-attachments/assets/4f87dc06-b1bc-4321-8be5-828b05719491" width="230" alt="Carrito"> | <img src="https://github.com/user-attachments/assets/7cc5a6c2-c663-4c1d-a8b9-6db1f5d2cbde" width="230" alt="Pago"> |
 
-### 🔹 Autenticación y Perfiles de Usuario
+## Funciones
 
-- Firebase Auth (Inicio de sesión con Google + perfiles personalizados)
-- Sincronización de datos de usuario en tiempo real con Firestore
-- Selector de país con RESTCountries API + autorrellenado del prefijo telefónico
+**Clientes**
+- Inicio de sesión con Google y perfil personalizado, sincronizado con Firestore.
+- Catálogo con categorías, favoritos y productos sugeridos.
+- Carrito y proceso de compra.
+- Selector de país con prefijo telefónico automático (REST Countries).
 
-### 🔹 Gestión de Productos para Administradores
+**Administración**
+- Alta, edición y eliminación de productos.
+- Subida de imágenes a Firebase Storage.
+- Cambios en tiempo real, con estados de carga y error.
 
-- Añadir, actualizar y eliminar productos
-- Subir imágenes de productos a Firebase Storage
-- Actualizaciones de la interfaz en tiempo real con estados de carga y error
+> El pago con PayPal o tarjeta está pendiente de implementar.
 
-### 🔹 Catálogo de Productos y Proceso de Compra
+## Tecnologías
 
-- Vista general de productos con animaciones, categorías y favoritos
-- Carrito, productos sugeridos y categorías
-- Proceso de pago (Checkout) y pago rápido en un solo paso
-- Pago con PayPal / Tarjeta de crédito por implementar (en un futuro).
+| Área | Herramienta |
+| --- | --- |
+| Interfaz | Jetpack Compose, Material 3, Navigation Compose |
+| Backend | Firebase Authentication, Cloud Firestore, Firebase Storage |
+| Inyección de dependencias | Koin |
+| Red | Retrofit, OkHttp, Kotlin Serialization |
+| Imágenes | Coil 3 |
 
-## 🧱 Arquitectura
+## Arquitectura
 
-- Arquitectura Limpia (Clean Architecture) con Casos de Uso (Use Cases) y patrón Repositorio (Repository)
-- Componentes reutilizables modularizados (Composables) para la interfaz gráfica
+MVVM con repositorios separados de la interfaz:
 
-## 📸 Capturas de pantalla
+```
+core/data/domain/    interfaces de los repositorios
+core/data/repoimpl/  implementaciones con Firebase
+core/data/remote/    API de países
+core/di/             módulos de Koin
+features/            una carpeta por pantalla, con su ViewModel
+```
 
-<table>
-  <tr>
-    <th>Splash Screen</th>
-    <th>Login</th>
-    <th>Menu</th>
-    <th>Productos</th>
-    <th>Detalles</th>
-    <th>Categorias</th>
-    <th>Recomendaciones</th>
-    <th>Carrito</th>
-    <th>Checkout</th>
-  </tr>
+## Cómo ejecutarlo
 
-  <tr>
-    <td>
-      <img height="240" alt="Splash Screen" src="https://github.com/user-attachments/assets/09549665-949d-45a2-a695-961022b27463" />
-    </td>
-    <td>
-      <img height="240" alt="Login" src="https://github.com/user-attachments/assets/b74fd954-5936-43a6-b285-a20ed4b26526" />
-    </td>
-    <td>
-      <img height="240" alt="Menu" src="https://github.com/user-attachments/assets/d2a85a22-e3f7-4dc0-9907-81e570ffb183" />
-    </td>
-    <td>
-      <img height="240" alt="Productos" src="https://github.com/user-attachments/assets/4d30aa5a-0307-4bdc-b136-9d738767417d" />
-    </td>
-    <td>
-      <img height="240" alt="Detalles" src="https://github.com/user-attachments/assets/c20aeaab-d278-4e87-86b2-ab39374f8473" />
-    </td>
-    <td>
-      <img height="240" alt="Categorias" src="https://github.com/user-attachments/assets/c1535ae4-3176-494a-a06c-2aa2c6edf93a" />
-    </td>
-    <td>
-      <img height="240" alt="Recomendaciones" src="https://github.com/user-attachments/assets/3886e7d4-1507-429a-94d6-e3d442824693" />
-    </td>
-    <td>
-      <img height="240" alt="Carrito" src="https://github.com/user-attachments/assets/4f87dc06-b1bc-4321-8be5-828b05719491" />
-    </td>
-    <td>
-      <img height="240" alt="Checkout" src="https://github.com/user-attachments/assets/7cc5a6c2-c663-4c1d-a8b9-6db1f5d2cbde" />
-    </td>
-  </tr>
-</table>
+```bash
+git clone https://github.com/fedorlit/Restaurant-FLK.git
+```
+
+Ábrelo en Android Studio y ejecuta `app`. Requiere Android 7.0 (API 24) o superior. Para usar tu propio backend, crea un proyecto en Firebase y sustituye `app/google-services.json`.
+
+## Autor
+
+**Fedor Litvinov** · [GitHub](https://github.com/fedorlit) · [Portfolio](https://fedorlitvinov.com)
